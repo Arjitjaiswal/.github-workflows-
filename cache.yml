@@ -1,0 +1,33 @@
+name: Cache Example
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache dependencies
+        id: cache-deps
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: cache-f4143e5
+
+      - name: prime-cache-f4143e5
+        run: echo "Cache status: ${{ steps.cache-deps.outputs.cache-hit }}"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt || true
